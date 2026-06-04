@@ -1,0 +1,1588 @@
+/* ============================================================
+   水果记录簿 (Fruit Diary) - 主样式表
+   Phase 1: 基础框架 - Grid/Flexbox 布局 + 清新可爱配色
+   ============================================================ */
+
+/* ---------- CSS 自定义属性（设计令牌） ---------- */
+:root {
+  /* 主色调 */
+  --color-primary:        #FFB6C1;   /* 樱花粉 */
+  --color-primary-light:  #FFD1DC;   /* 浅樱花粉 */
+  --color-primary-dark:   #FF9AAE;   /* 深樱花粉 */
+  --color-accent:         #98FB98;   /* 薄荷绿 */
+  --color-accent-light:   #BDFFBD;   /* 浅薄荷绿 */
+  --color-accent-dark:    #7DE87D;   /* 深薄荷绿 */
+  --color-cream:          #FFE5B4;   /* 奶油色 */
+  --color-cream-light:    #FFF0D4;   /* 浅奶油色 */
+
+  /* 背景色 */
+  --bg-page:              #FFF8F0;   /* 暖奶油白 */
+  --bg-card:              #FFFFFF;   /* 卡片白 */
+  --bg-input:             #FFFAF5;   /* 输入框底色 */
+  --bg-hover:             #FFF0E8;   /* 悬停底色 */
+
+  /* 文字色 */
+  --text-primary:         #5D4E37;   /* 深棕 */
+  --text-secondary:       #8B7D6B;   /* 中棕 */
+  --text-muted:           #B0A595;   /* 浅棕 */
+  --text-on-primary:      #FFFFFF;   /* 主色上的文字 */
+
+  /* 边框 & 阴影 */
+  --border-color:         #F0E0D0;   /* 柔和边框 */
+  --border-light:         #F5EDE3;   /* 更浅边框 */
+  --shadow-sm:            0 1px 4px rgba(139, 125, 107, 0.08);
+  --shadow-md:            0 4px 16px rgba(139, 125, 107, 0.10);
+  --shadow-lg:            0 8px 32px rgba(139, 125, 107, 0.12);
+
+  /* 圆角 */
+  --radius-sm:            8px;
+  --radius-md:            14px;
+  --radius-lg:            20px;
+  --radius-full:          9999px;
+
+  /* 字体 */
+  --font-en:              'Poppins', sans-serif;
+  --font-zh:              'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-system:          var(--font-en), var(--font-zh);
+
+  /* 间距 */
+  --space-xs:             4px;
+  --space-sm:             8px;
+  --space-md:             16px;
+  --space-lg:             24px;
+  --space-xl:             32px;
+  --space-2xl:            48px;
+
+  /* 过渡 */
+  --transition-fast:      0.15s ease;
+  --transition-normal:    0.25s ease;
+  --transition-slow:      0.35s ease;
+
+  /* 布局 */
+  --header-height:        80px;
+  --sidebar-width:        380px;
+  --max-width:            1400px;
+}
+
+/* ---------- 全局重置 & 基础样式 ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-system);
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text-primary);
+  background-color: var(--bg-page);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 屏幕阅读器专用（视觉隐藏） */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* 隐藏元素 */
+.hidden {
+  display: none !important;
+}
+
+/* ---------- 页面头部 ---------- */
+.app-header {
+  background: linear-gradient(135deg, var(--color-primary-light), var(--color-cream-light));
+  border-bottom: 2px solid var(--color-primary-light);
+  padding: var(--space-lg) var(--space-xl);
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(8px);
+}
+
+.header-content {
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+.app-title {
+  font-family: var(--font-en);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  letter-spacing: -0.5px;
+}
+
+.title-icon {
+  font-size: 2.2rem;
+  animation: bounce 2s ease-in-out infinite;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-6px); }
+}
+
+.title-subtitle {
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--color-primary-dark);
+  background: var(--bg-card);
+  padding: 2px 12px;
+  border-radius: var(--radius-full);
+  margin-left: var(--space-sm);
+  letter-spacing: 1px;
+  vertical-align: middle;
+}
+
+.app-tagline {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  margin-top: var(--space-xs);
+}
+
+/* ---------- 主体区域 ---------- */
+.app-main {
+  flex: 1;
+  max-width: var(--max-width);
+  width: 100%;
+  margin: 0 auto;
+  padding: var(--space-lg) var(--space-xl);
+}
+
+/* 两栏 Grid 布局 */
+.main-grid {
+  display: grid;
+  grid-template-columns: var(--sidebar-width) 1fr;
+  grid-template-rows: auto;
+  gap: var(--space-lg);
+  align-items: start;
+}
+
+/* ---------- 通用卡片 ---------- */
+.panel-card {
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--border-light);
+  transition: box-shadow var(--transition-normal);
+}
+
+.panel-card:hover {
+  box-shadow: var(--shadow-lg);
+}
+
+.panel-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: var(--space-lg);
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding-bottom: var(--space-md);
+  border-bottom: 2px dashed var(--border-color);
+}
+
+.panel-icon {
+  font-size: 1.3rem;
+}
+
+/* ============================================================
+   左侧搜索区 - 水果百科
+   ============================================================ */
+.search-panel {
+  position: sticky;
+  top: calc(var(--header-height) + var(--space-lg));
+}
+
+/* ------ 搜索框 ------ */
+.search-box {
+  display: flex;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+
+/* 搜索高亮 */
+.search-highlight {
+  background: linear-gradient(180deg, transparent 60%, rgba(255, 182, 193, 0.4) 60%);
+  padding: 0 2px;
+  border-radius: 2px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.search-input {
+  flex: 1;
+  padding: 12px 18px;
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius-full);
+  font-size: 0.95rem;
+  font-family: var(--font-system);
+  background: var(--bg-input);
+  color: var(--text-primary);
+  outline: none;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.search-input:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 4px rgba(255, 182, 193, 0.18);
+}
+
+.search-input::placeholder {
+  color: var(--text-muted);
+}
+
+.search-btn {
+  width: 46px;
+  height: 46px;
+  border-radius: var(--radius-full);
+  border: none;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+  color: var(--text-on-primary);
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(255, 182, 193, 0.35);
+}
+
+.search-btn:hover {
+  transform: scale(1.08);
+  box-shadow: 0 4px 16px rgba(255, 182, 193, 0.45);
+}
+
+.search-btn:active {
+  transform: scale(0.94);
+}
+
+/* ------ 快速入口：emoji标签云 ------ */
+.quick-tags {
+  margin-bottom: var(--space-md);
+  padding-bottom: var(--space-md);
+  border-bottom: 1px dashed var(--border-color);
+  transition: opacity var(--transition-normal);
+}
+
+.quick-tags.hidden {
+  display: none;
+}
+
+.quick-tags-label {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-bottom: var(--space-sm);
+}
+
+.quick-tags-cloud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.quick-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+  background: var(--bg-input);
+  border: 1.5px solid var(--border-color);
+  font-size: 0.84rem;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  white-space: nowrap;
+  user-select: none;
+}
+
+.quick-tag:hover {
+  background: var(--color-primary-light);
+  border-color: var(--color-primary);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+}
+
+.quick-tag:active {
+  transform: scale(0.95);
+}
+
+.quick-tag-emoji {
+  font-size: 1.1rem;
+}
+
+.quick-tag-name {
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+/* ------ 搜索结果列表 ------ */
+.search-results {
+  max-height: 280px;
+  overflow-y: auto;
+  margin-bottom: var(--space-md);
+  scroll-behavior: smooth;
+}
+
+.search-results.hidden {
+  display: none;
+}
+
+.search-results-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-xs) 0 var(--space-sm);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.search-result-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: 11px 14px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  border: 1.5px solid transparent;
+  margin-bottom: 2px;
+}
+
+.search-result-item:hover {
+  background: var(--bg-hover);
+  border-color: var(--color-primary-light);
+  transform: translateX(3px);
+}
+
+.search-result-item.active {
+  background: rgba(255, 182, 193, 0.1);
+  border-color: var(--color-primary);
+}
+
+.search-result-emoji {
+  font-size: 1.6rem;
+  flex-shrink: 0;
+  width: 36px;
+  text-align: center;
+}
+
+.search-result-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.search-result-name {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--text-primary);
+}
+
+.search-result-meta {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  margin-top: 1px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.search-result-arrow {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+
+.search-result-item:hover .search-result-arrow {
+  opacity: 1;
+}
+
+/* 空状态 */
+.search-empty {
+  text-align: center;
+  padding: var(--space-xl) var(--space-md);
+  color: var(--text-muted);
+}
+
+.search-empty-icon {
+  font-size: 2.5rem;
+  display: block;
+  margin-bottom: var(--space-sm);
+}
+
+.search-empty-text {
+  font-size: 0.9rem;
+}
+
+/* ------ 水果详情卡片（增强版） ------ */
+.fruit-detail {
+  border-top: 2px solid var(--border-light);
+  padding-top: var(--space-md);
+  animation: fadeInUp 0.35s ease;
+}
+
+.fruit-detail.hidden {
+  display: none;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* 卡片头部：渐变背景英雄区 */
+.fruit-detail-hero {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-md);
+  margin-bottom: var(--space-md);
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, var(--color-cream-light), var(--color-primary-light));
+  border: 1px solid var(--border-light);
+}
+
+.fruit-emoji-hero {
+  font-size: 3.4rem;
+  line-height: 1;
+  flex-shrink: 0;
+  animation: float 3.5s ease-in-out infinite;
+  filter: drop-shadow(0 4px 6px rgba(0,0,0,0.08));
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  25%      { transform: translateY(-5px) rotate(2deg); }
+  75%      { transform: translateY(-5px) rotate(-2deg); }
+}
+
+.fruit-detail-hero-text {
+  flex: 1;
+}
+
+.fruit-name-hero {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: var(--space-xs);
+}
+
+.fruit-detail-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.fruit-badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 500;
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+  white-space: nowrap;
+}
+
+.season-badge {
+  color: var(--color-accent-dark);
+  background: rgba(152, 251, 152, 0.2);
+  border: 1px solid rgba(152, 251, 152, 0.3);
+}
+
+.calorie-badge {
+  color: #E88B5E;
+  background: rgba(255, 182, 193, 0.15);
+  border: 1px solid rgba(255, 182, 193, 0.25);
+}
+
+/* 卡片主体信息行 */
+.fruit-detail-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.detail-row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  padding: 10px 8px;
+  font-size: 0.9rem;
+  border-radius: var(--radius-sm);
+  transition: background var(--transition-fast);
+}
+
+.detail-row:hover {
+  background: var(--bg-hover);
+}
+
+.detail-row-icon {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-input);
+  border-radius: var(--radius-sm);
+  font-size: 1rem;
+}
+
+.detail-row-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.detail-label {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 2px;
+}
+
+.detail-value {
+  color: var(--text-primary);
+  font-weight: 500;
+  word-break: break-all;
+  line-height: 1.5;
+}
+
+/* 营养标签云 */
+.nutrient-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 2px;
+}
+
+.nutrient-tag {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 500;
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+  background: linear-gradient(135deg, #F0FFF0, #E0FFE0);
+  color: #2D8B4E;
+  border: 1px solid rgba(152, 251, 152, 0.3);
+}
+
+/* 热量条 */
+.calorie-row {
+  margin-top: var(--space-xs);
+}
+
+.calorie-bar-wrap {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-top: 4px;
+}
+
+.calorie-bar {
+  flex: 1;
+  height: 10px;
+  background: #F5EDE3;
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  max-width: 200px;
+}
+
+.calorie-bar-fill {
+  height: 100%;
+  border-radius: var(--radius-full);
+  background: linear-gradient(90deg, var(--color-accent), #FFB347);
+  transition: width 0.6s cubic-bezier(0.25, 0.8, 0.25, 1.2);
+}
+
+.calorie-text {
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: var(--text-primary);
+  flex-shrink: 0;
+}
+
+/* ============================================================
+   右侧日历区
+   ============================================================ */
+.calendar-panel {
+  /* 跟随滚动 */
+}
+
+/* 月份导航 */
+.month-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-md);
+  margin-bottom: var(--space-md);
+}
+
+.month-nav-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-full);
+  border: 2px solid var(--border-color);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.month-nav-btn:hover {
+  background: var(--color-primary-light);
+  border-color: var(--color-primary);
+}
+
+.month-label {
+  font-size: 1.1rem;
+  font-weight: 600;
+  min-width: 140px;
+  text-align: center;
+  color: var(--text-primary);
+}
+
+/* 星期标题 */
+.weekday-row {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+  margin-bottom: var(--space-sm);
+}
+
+.weekday {
+  text-align: center;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  padding: var(--space-sm) 0;
+  text-transform: uppercase;
+}
+
+.weekday.weekend {
+  color: var(--color-primary-dark);
+}
+
+/* 日历网格 */
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+
+.calendar-cell {
+  aspect-ratio: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  position: relative;
+  font-size: 0.9rem;
+  font-weight: 500;
+  border: 2px solid transparent;
+  background: transparent;
+}
+
+.calendar-cell:hover {
+  background: var(--bg-hover);
+  border-color: var(--color-primary-light);
+}
+
+.calendar-cell.empty {
+  cursor: default;
+  pointer-events: none;
+  opacity: 0.3;
+}
+
+.calendar-cell.today {
+  background: rgba(255, 182, 193, 0.12);
+  border-color: var(--color-primary);
+  font-weight: 700;
+}
+
+.calendar-cell.has-record {
+  background: rgba(152, 251, 152, 0.10);
+}
+
+.calendar-day-number {
+  font-size: 0.85rem;
+  line-height: 1;
+}
+
+.calendar-fruit-icons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0;
+  font-size: 0.65rem;
+  line-height: 1;
+  max-width: 100%;
+  overflow: hidden;
+  margin-top: 1px;
+}
+
+.calendar-record-count {
+  position: absolute;
+  top: 2px;
+  right: 4px;
+  font-size: 0.6rem;
+  background: var(--color-primary);
+  color: white;
+  border-radius: var(--radius-full);
+  min-width: 14px;
+  height: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  padding: 0 3px;
+}
+
+/* ============================================================
+   底部报表区
+   ============================================================ */
+.report-panel {
+  margin-top: var(--space-lg);
+}
+
+/* Tab 切换 */
+.report-tabs {
+  display: flex;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-lg);
+  padding-bottom: var(--space-md);
+  border-bottom: 2px solid var(--border-light);
+}
+
+.report-tab {
+  padding: 10px 24px;
+  border-radius: var(--radius-full);
+  border: 2px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  font-family: var(--font-system);
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.report-tab:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.report-tab.active {
+  background: var(--color-primary-light);
+  border-color: var(--color-primary);
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+/* 报表内容区 */
+.report-content {
+  display: none;
+}
+
+.report-content.active {
+  display: block;
+  animation: fadeInUp 0.3s ease;
+}
+
+/* 统计卡片 */
+.report-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-md);
+  margin-bottom: var(--space-lg);
+}
+
+.stat-card {
+  background: linear-gradient(135deg, var(--bg-card), var(--bg-input));
+  border-radius: var(--radius-md);
+  padding: var(--space-lg);
+  text-align: center;
+  border: 1px solid var(--border-light);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.stat-icon {
+  font-size: 1.8rem;
+  display: block;
+  margin-bottom: var(--space-sm);
+}
+
+.stat-value {
+  display: block;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  font-family: var(--font-en);
+}
+
+.stat-label {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin-top: var(--space-xs);
+}
+
+/* 图表区域 */
+.report-charts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-lg);
+}
+
+.chart-container {
+  background: var(--bg-card);
+  border-radius: var(--radius-md);
+  padding: var(--space-md);
+  border: 1px solid var(--border-light);
+  min-height: 280px;
+  display: flex;
+  flex-direction: column;
+}
+
+.chart-title {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: var(--space-sm);
+  text-align: center;
+}
+
+.chart-container canvas {
+  flex: 1;
+  max-height: 280px;
+}
+
+/* 图表空状态 */
+.chart-empty {
+  flex: 1;
+  min-height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  white-space: pre-line;
+  line-height: 1.8;
+}
+
+/* ============================================================
+   模态框（打卡弹窗）- Phase 3 增强版
+   使用原生 <dialog> + showModal()，不设 position/display 避免冲突
+   ============================================================ */
+
+/* dialog 在非打开状态时隐藏 */
+.checkin-modal.hidden {
+  display: none;
+}
+
+/* dialog 打开（showModal 自动添加 open 属性）进入 top layer */
+.checkin-modal[open] {
+  /* 不要设置 display/position — 浏览器 top layer 自动处理 */
+  border: none;
+  padding: 0;
+  margin: auto;           /* 浏览器居中 */
+  width: 92%;
+  max-width: 460px;
+  max-height: 90vh;
+  border-radius: var(--radius-lg);
+  background: transparent;
+  overflow: visible;
+  animation: modalIn 0.25s ease;
+  /* 移除浏览器默认的黑色边框 */
+  outline: none;
+}
+
+/* 如果浏览器不支持 dialog.showModal()，退化为手动控制 */
+.checkin-modal:not([open]).fallback-show {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 60px 20px 40px;
+  background: rgba(93, 78, 55, 0.3);
+  backdrop-filter: blur(4px);
+  overflow-y: auto;
+  border: none;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+
+/* 模态框背景遮罩（原生 dialog::backdrop） */
+.checkin-modal::backdrop {
+  background: rgba(93, 78, 55, 0.35);
+  backdrop-filter: blur(4px);
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes modalIn {
+  from { opacity: 0; transform: scale(0.92) translateY(16px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* 模态框内容容器（实际的白色卡片） */
+.modal-content {
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  padding: 0;
+  width: 100%;
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  /* 当 dialog 未打开时也可见于 fallback 模式 */
+}
+
+/* fallback 模式下的内容容器 */
+.checkin-modal.fallback-show .modal-content {
+  animation: modalIn 0.25s ease;
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-lg);
+  background: linear-gradient(135deg, var(--color-primary-light), var(--color-cream-light));
+  border-bottom: 1px solid var(--border-light);
+}
+
+.modal-header h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.modal-close {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-full);
+  border: none;
+  background: rgba(255,255,255,0.6);
+  color: var(--text-secondary);
+  font-size: 1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-fast);
+}
+
+.modal-close:hover {
+  background: var(--color-primary-light);
+  color: var(--text-primary);
+}
+
+/* ------ 当天已有记录列表 ------ */
+.modal-records {
+  padding: var(--space-md) var(--space-lg) 0;
+}
+
+.modal-records.hidden {
+  display: none;
+}
+
+.modal-records-title {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: var(--space-sm);
+}
+
+.modal-records-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 150px;
+  overflow-y: auto;
+  margin: 0;
+  padding: 0;
+}
+
+.modal-record-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-input);
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  font-size: 0.88rem;
+}
+
+.modal-record-item:hover {
+  background: rgba(255, 182, 193, 0.08);
+  border-color: var(--color-primary-light);
+}
+
+.modal-record-item:active {
+  transform: scale(0.98);
+}
+
+.modal-record-emoji {
+  font-size: 1.3rem;
+  flex-shrink: 0;
+}
+
+.modal-record-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.modal-record-name {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.modal-record-detail {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-left: var(--space-xs);
+}
+
+.modal-record-note {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  font-style: italic;
+  margin-left: var(--space-xs);
+}
+
+.modal-record-edit {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+  flex-shrink: 0;
+}
+
+.modal-record-item:hover .modal-record-edit {
+  opacity: 1;
+}
+
+/* 清空全部按钮 */
+.btn-clear-all {
+  display: block;
+  margin: var(--space-sm) 0 0 auto;
+  font-size: 0.78rem;
+  padding: 4px 12px;
+}
+
+/* ------ 表单主体 ------ */
+.modal-body {
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.modal-date {
+  text-align: center;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  padding-bottom: var(--space-sm);
+  border-bottom: 1px dashed var(--border-color);
+}
+
+/* 编辑提示 */
+.modal-editing-info {
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--color-primary-dark);
+  background: rgba(255, 182, 193, 0.1);
+  padding: 6px 12px;
+  border-radius: var(--radius-full);
+}
+
+.modal-editing-info.hidden {
+  display: none;
+}
+
+.modal-editing-info span {
+  font-weight: 600;
+}
+
+/* 表单行：数量 + 单位并排 */
+.form-row {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: var(--space-md);
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.form-group label {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.form-group input,
+.form-group select {
+  padding: 10px 14px;
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  font-size: 0.95rem;
+  font-family: var(--font-system);
+  background: var(--bg-input);
+  color: var(--text-primary);
+  outline: none;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(255, 182, 193, 0.15);
+}
+
+/* 水果输入框特殊样式 */
+.fruit-select-wrap input {
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+/* 数量步进器 */
+.quantity-stepper {
+  display: flex;
+  align-items: stretch;
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--bg-input);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.quantity-stepper:focus-within {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(255, 182, 193, 0.15);
+}
+
+.stepper-btn {
+  width: 36px;
+  border: none;
+  background: transparent;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+  flex-shrink: 0;
+}
+
+.stepper-btn:hover {
+  background: var(--color-primary-light);
+  color: var(--text-primary);
+}
+
+.stepper-btn:active {
+  background: var(--color-primary);
+  color: white;
+}
+
+.stepper-input {
+  flex: 1;
+  width: 100%;
+  border: none !important;
+  border-radius: 0 !important;
+  text-align: center;
+  font-weight: 600;
+  font-size: 1rem;
+  padding: 10px 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  min-width: 0;
+  -moz-appearance: textfield;
+}
+
+.stepper-input::-webkit-outer-spin-button,
+.stepper-input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* 单位选择 */
+.unit-select {
+  cursor: pointer;
+}
+
+/* 按钮组 */
+.form-actions {
+  display: flex;
+  gap: var(--space-sm);
+  justify-content: flex-end;
+  margin-top: var(--space-sm);
+  flex-wrap: wrap;
+}
+
+/* 按钮基础 */
+.btn {
+  padding: 10px 24px;
+  border-radius: var(--radius-full);
+  border: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  font-family: var(--font-system);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.btn-primary {
+  background: var(--color-primary);
+  color: var(--text-on-primary);
+}
+
+.btn-primary:hover {
+  background: var(--color-primary-dark);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-primary:active {
+  transform: scale(0.97);
+}
+
+.btn-danger {
+  background: #FFE0E0;
+  color: #D32F2F;
+}
+
+.btn-danger:hover {
+  background: #FFCDD2;
+}
+
+.btn-secondary {
+  background: var(--bg-hover);
+  color: var(--text-secondary);
+}
+
+.btn-secondary:hover {
+  background: var(--border-color);
+  color: var(--text-primary);
+}
+
+.btn-text {
+  background: transparent;
+  padding: 6px 12px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.btn-text:hover {
+  color: #D32F2F;
+  background: #FFF0F0;
+}
+
+/* ============================================================
+   页脚
+   ============================================================ */
+.app-footer {
+  text-align: center;
+  padding: var(--space-lg);
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  border-top: 1px solid var(--border-light);
+  margin-top: var(--space-xl);
+  background: var(--bg-card);
+}
+
+/* ============================================================
+   响应式设计
+   ============================================================ */
+
+/* 平板端 (768px - 1199px): 两栏变窄，搜索区可折叠 */
+@media (max-width: 1199px) {
+  :root {
+    --sidebar-width: 320px;
+  }
+
+  .main-grid {
+    grid-template-columns: var(--sidebar-width) 1fr;
+    gap: var(--space-md);
+  }
+
+  .report-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* 移动端 (<768px): 上下堆叠布局 */
+@media (max-width: 767px) {
+  :root {
+    --sidebar-width: 100%;
+  }
+
+  .app-header {
+    padding: var(--space-md) var(--space-md);
+  }
+
+  .app-title {
+    font-size: 1.4rem;
+  }
+
+  .title-icon {
+    font-size: 1.6rem;
+  }
+
+  .title-subtitle {
+    font-size: 0.7rem;
+  }
+
+  .app-tagline {
+    font-size: 0.78rem;
+  }
+
+  .app-main {
+    padding: var(--space-md);
+  }
+
+  /* 搜索区和日历区上下堆叠 */
+  .main-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-md);
+  }
+
+  .search-panel {
+    position: static;
+  }
+
+  .search-results {
+    max-height: 160px;
+  }
+
+  .panel-card {
+    padding: var(--space-md);
+  }
+
+  /* 日历适配小屏幕 */
+  .calendar-cell {
+    font-size: 0.78rem;
+    border-radius: var(--radius-sm);
+  }
+
+  .calendar-fruit-icons {
+    font-size: 0.55rem;
+  }
+
+  .calendar-record-count {
+    font-size: 0.55rem;
+    min-width: 12px;
+    height: 12px;
+  }
+
+  /* 报表统计改为2列 */
+  .report-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .report-charts {
+    grid-template-columns: 1fr;
+  }
+
+  .stat-card {
+    padding: var(--space-md);
+  }
+
+  .stat-value {
+    font-size: 1.3rem;
+  }
+
+  .modal-content {
+    width: 95%;
+    max-width: none;
+    margin: var(--space-md);
+    border-radius: var(--radius-md);
+  }
+
+  .month-nav {
+    gap: var(--space-sm);
+  }
+
+  .month-label {
+    font-size: 0.95rem;
+    min-width: 120px;
+  }
+
+  .weekday {
+    font-size: 0.72rem;
+  }
+}
+
+/* 小屏手机 (<400px) */
+@media (max-width: 399px) {
+  .app-title {
+    font-size: 1.2rem;
+  }
+
+  .report-stats {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-sm);
+  }
+
+  .calendar-grid {
+    gap: 2px;
+  }
+
+  .calendar-day-number {
+    font-size: 0.75rem;
+  }
+
+  .fruit-emoji-large {
+    font-size: 2.4rem;
+  }
+
+  .form-actions {
+    flex-direction: column;
+  }
+
+  .form-actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* 大屏优化 (>1400px) */
+@media (min-width: 1401px) {
+  :root {
+    --sidebar-width: 420px;
+    --max-width: 1500px;
+  }
+}
+
+/* ============================================================
+   Toast 提示
+   ============================================================ */
+.app-toast {
+  position: fixed;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  z-index: 2000;
+  padding: 12px 28px;
+  border-radius: var(--radius-full);
+  font-size: 0.9rem;
+  font-weight: 500;
+  font-family: var(--font-system);
+  box-shadow: var(--shadow-lg);
+  opacity: 0;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1.2);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.app-toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.toast-info {
+  background: var(--bg-card);
+  color: var(--text-primary);
+  border: 1px solid var(--border-light);
+}
+
+.toast-warning {
+  background: #FFF3E0;
+  color: #BF6000;
+  border: 1px solid #FFE0B2;
+}
+
+.toast-success {
+  background: #F0FFF0;
+  color: #2D8B4E;
+  border: 1px solid rgba(152, 251, 152, 0.3);
+}
+
+/* ============================================================
+   打印样式
+   ============================================================ */
+@media print {
+  .app-header,
+  .search-panel,
+  .calendar-panel,
+  .app-footer,
+  .checkin-modal {
+    display: none !important;
+  }
+
+  .report-panel {
+    margin-top: 0;
+    break-inside: avoid;
+  }
+
+  .panel-card {
+    box-shadow: none;
+    border: 1px solid #ddd;
+  }
+}
